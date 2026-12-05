@@ -11,7 +11,7 @@
       <stop offset="1" stop-color="#000000" stop-opacity=".04" />
     </linearGradient>
   </defs>
-  <rect width="512" height="512" fill="url(#dxh-bg)" />
-  <rect width="512" height="512" fill="url(#dxh-sheen)" />
+  <rect width="512" height="512" rx="112" fill="url(#dxh-bg)" />
+  <rect width="512" height="512" rx="112" fill="url(#dxh-sheen)" />
   <path fill="#FFFFFF" fill-rule="evenodd" d="M146 128H256A128 128 0 0 1 256 384H146A18 18 0 0 1 128 366V146A18 18 0 0 1 146 128Z M190 256A66 66 0 1 0 322 256A66 66 0 1 0 190 256Z" />
 </svg>

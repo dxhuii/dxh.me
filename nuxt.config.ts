@@ -41,7 +41,8 @@ export default defineNuxtConfig({
 
   nitro: {
     prerender: {
-      routes: ['/'],
+      // 首页与工具页都是静态内容，预渲染后首屏无需等服务端
+      routes: ['/', '/tools/s2t', '/tools/player'],
     },
   },
 

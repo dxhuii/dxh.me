@@ -24,21 +24,9 @@ html {
   -moz-osx-font-smoothing: grayscale;
   background-color: var(--dxh-bg);
   font-family:
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    'Segoe UI',
-    Roboto,
-    'Helvetica Neue',
-    Arial,
-    'PingFang SC',
-    'HarmonyOS Sans SC',
-    'Hiragino Sans GB',
-    'Microsoft YaHei',
-    'Noto Sans SC',
-    sans-serif,
-    'Apple Color Emoji',
-    'Segoe UI Emoji';
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    'PingFang SC', 'HarmonyOS Sans SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC',
+    sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji';
 }
 
 body {

@@ -33,7 +33,8 @@ onMounted(() => {
 <template>
   <div>
     <NuxtLoadingIndicator color="repeating-linear-gradient(to right, #6366f1, #a855f7, #22d3ee)" />
-    <VitePwaManifest />
+    <!-- @vite-pwa/nuxt v2 起组件由 VitePwaManifest 更名为 NuxtPwaManifest -->
+    <NuxtPwaManifest />
     <NuxtLayout>
       <NuxtPage />
     </NuxtLayout>

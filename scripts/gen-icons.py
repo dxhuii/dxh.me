@@ -9,7 +9,8 @@
     python scripts/gen-icons.py --out dir  # 输出到指定目录
 
 产物：logo.svg、favicon.ico(16/32/48)、favicon.png(32)、apple-touch-icon.png(180)、
-     pwa-192x192.png、pwa-512x512.png、maskable-icon.png(512，内容缩至 82%)
+     pwa-192x192.png、pwa-512x512.png、maskable-icon.png(512)。
+     所有图标均为带透明圆角（半径 112/512）的同一 Logo。
 """
 
 import math
@@ -26,6 +27,8 @@ ARC = 128.0
 RECT_L, RECT_T, RECT_R, RECT_B = 128.0, 128.0, 256.0, 384.0
 CORNER = 18.0
 HOLE = 66.0
+# 外框圆角半径（与 App Icon 惯例一致，约为边长的 22%）
+RADIUS = 112.0
 
 # 与 tailwind 的 indigo-500 / violet-500 / fuchsia-500 同值
 STOPS = ((0.00, (99, 102, 241)), (0.52, (139, 92, 246)), (1.00, (217, 70, 239)))
@@ -68,6 +71,7 @@ def render(size, d_scale=1.0):
     acc_r = [0.0] * n
     acc_g = [0.0] * n
     acc_b = [0.0] * n
+    acc_a = [0.0] * n
 
     for my in range(ms):
         y = (my + 0.5) * unit
@@ -106,8 +110,14 @@ def render(size, d_scale=1.0):
                 cg += (255.0 - cg) * cov
                 cb += (255.0 - cb) * cov
 
+            # 外圆角：矩形四角之外透明，PNG/ICO 显示为圆角图标
+            d_bg = sd_round_rect(x, y, 0.0, 0.0, S, S, RADIUS)
+            cov_bg = 0.5 - d_bg / unit
+            cov_bg = 0.0 if cov_bg < 0.0 else (1.0 if cov_bg > 1.0 else cov_bg)
+
             i = base + mx // ss
             acc_c[i] += 1.0
+            acc_a[i] += cov_bg
             acc_r[i] += cr
             acc_g[i] += cg
             acc_b[i] += cb
@@ -119,7 +129,7 @@ def render(size, d_scale=1.0):
         out[i * 4] = max(0, min(255, int(round(acc_r[i] / acc_c[i]))))
         out[i * 4 + 1] = max(0, min(255, int(round(acc_g[i] / acc_c[i]))))
         out[i * 4 + 2] = max(0, min(255, int(round(acc_b[i] / acc_c[i]))))
-        out[i * 4 + 3] = 255
+        out[i * 4 + 3] = max(0, min(255, int(round(255.0 * acc_a[i] / acc_c[i]))))
     return bytes(out)
 
 
@@ -169,8 +179,8 @@ def svg_text():
       <stop offset="1" stop-color="#000000" stop-opacity=".04" />
     </linearGradient>
   </defs>
-  <rect width="512" height="512" fill="url(#dxh-bg)" />
-  <rect width="512" height="512" fill="url(#dxh-sheen)" />
+  <rect width="512" height="512" rx="112" fill="url(#dxh-bg)" />
+  <rect width="512" height="512" rx="112" fill="url(#dxh-sheen)" />
   <path fill="#FFFFFF" fill-rule="evenodd" d="M146 128H256A128 128 0 0 1 256 384H146A18 18 0 0 1 128 366V146A18 18 0 0 1 146 128Z M190 256A66 66 0 1 0 322 256A66 66 0 1 0 190 256Z" />
 </svg>
 '''
@@ -186,7 +196,7 @@ def main():
         ('pwa-512x512.png', 512, 1.0),
         ('pwa-192x192.png', 192, 1.0),
         ('apple-touch-icon.png', 180, 1.0),
-        ('maskable-icon.png', 512, 0.82),
+        ('maskable-icon.png', 512, 1.0),
         ('favicon.png', 32, 1.0),
     ]
     for name, size, scale in jobs:

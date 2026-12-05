@@ -31,6 +31,14 @@ export default defineConfig({
   ],
   transformers: [transformerDirectives(), transformerVariantGroup()],
   shortcuts: {
+    /** 工具页面板：与首页卡片同源的玻璃质感，但去掉悬停位移 */
+    panel: [
+      'rounded-3xl border border-black/5',
+      'bg-gradient-to-b from-white/85 to-white/55 backdrop-blur-xl',
+      'shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_28px_-12px_rgba(0,0,0,0.18)]',
+      'dark:border-white/10 dark:from-white/10 dark:to-white/[0.04]',
+      'dark:shadow-[0_1px_2px_rgba(0,0,0,0.4),0_16px_34px_-14px_rgba(0,0,0,0.6)]',
+    ].join(' '),
     /** 卡片外壳：玻璃质感 + 立体阴影 + 悬停抬升 */
     card: [
       'relative flex h-full flex-col overflow-hidden rounded-3xl p-2.5',
