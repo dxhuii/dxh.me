@@ -3,7 +3,23 @@ import { pwa } from './config/pwa'
 export default defineNuxtConfig({
   compatibilityDate: '2025-07-15',
 
-  modules: ['@unocss/nuxt', '@nuxtjs/color-mode', '@vite-pwa/nuxt'],
+  modules: ['@unocss/nuxt', '@nuxtjs/color-mode', '@vite-pwa/nuxt', '@nuxt/scripts'],
+
+  scripts: {
+    registry: {
+      umamiAnalytics: {
+        websiteId: 'e63edd08-9d46-4459-bf75-7c679d845093',
+        hostUrl: 'https://stats.dxh.me',
+        // 自托管：nuxt/scripts 默认从 cloud.umami.is 取脚本，这里改回自己的实例
+        scriptInput: { src: 'https://stats.dxh.me/script.js' },
+        // 直连上报，不走 first-party 代理，否则访客 IP 全部变成服务器地址
+        proxy: false,
+        bundle: false,
+        domains: ['dxh.me', 'www.dxh.me'],
+        trigger: 'onNuxtReady',
+      },
+    },
+  },
 
   css: ['@unocss/reset/tailwind.css', '~/assets/css/main.css'],
 
@@ -37,12 +53,7 @@ export default defineNuxtConfig({
         { rel: 'apple-touch-icon', href: '/apple-touch-icon.png', sizes: '180x180' },
       ],
       script: [
-        {
-          src: 'https://stats.dxh.me/script.js',
-          defer: true,
-          'data-website-id': 'e63edd08-9d46-4459-bf75-7c679d845093',
-          'data-domains': 'dxh.me,www.dxh.me',
-        },
+        // Umami 走 scripts.registry.umamiAnalytics（见上），不再手写标签
       ],
     },
   },
