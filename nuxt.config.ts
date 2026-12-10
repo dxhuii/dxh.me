@@ -36,6 +36,14 @@ export default defineNuxtConfig({
         { rel: 'icon', type: 'image/x-icon', href: '/favicon.ico', sizes: 'any' },
         { rel: 'apple-touch-icon', href: '/apple-touch-icon.png', sizes: '180x180' },
       ],
+      script: [
+        {
+          src: 'https://stats.dxh.me/script.js',
+          defer: true,
+          'data-website-id': 'e63edd08-9d46-4459-bf75-7c679d845093',
+          'data-domains': 'dxh.me,www.dxh.me',
+        },
+      ],
     },
   },
 
